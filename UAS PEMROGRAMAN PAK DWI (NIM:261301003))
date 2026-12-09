@@ -1,0 +1,109 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.project1q.mavenproject1;
+import java.util.Scanner;
+/**
+ *
+ * @author User 34
+ */
+public class CoffeeOnline {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        
+        int pilihan, jumlah;
+        int harga =(102000);
+        String namaKopi = "Espresso + Americano + Caffe Latte + Cappuccino + Caramel Macciato";
+        int totalBayar = 0;
+        char lanjut;
+
+        System.out.println("=========================================");
+        System.out.println("      SELAMAT DATANG DI KOPI ONLINE      ");
+        System.out.println("=========================================");
+
+        do {
+            System.out.println("\n--- DAFTAR MENU KOPI ---");
+            System.out.println("1. Espresso       - Rp 15.000");
+            System.out.println("2. Americano      - Rp 18.000");
+            System.out.println("3. Caffe Latte    - Rp 22.000");
+            System.out.println("4. Cappuccino     - Rp 22.000");
+            System.out.println("5. Caramel Macchiato - Rp 25.000");
+            System.out.println("-------------------------");
+
+            System.out.print("Pilih nomor menu (1-5): ");
+            pilihan = input.nextInt();
+
+            System.out.print("Masukkan jumlah pesanan: ");
+            jumlah = input.nextInt();
+
+            switch (pilihan) {
+                case 1:
+                    namaKopi = "Espresso";
+                    harga = 15000;
+                    break;
+                case 2:
+                    namaKopi = "Americano";
+                    harga = 18000;
+                    break;
+                case 3:
+                    namaKopi = "Caffe Latte";
+                    harga = 22000;
+                    break;
+                case 4:
+                    namaKopi = "Cappuccino";
+                    harga = 22000;
+                    break;
+                case 5:
+                    namaKopi = "Caramel Macchiato";
+                    harga = 25000;
+                    break;
+                default:
+                    System.out.println("Pilihan tidak valid!");
+                    harga = 0;
+                    jumlah = 0;
+                    break;
+            }
+
+            int subTotal = harga * jumlah;
+            totalBayar += subTotal;
+
+            if (harga > 0) {
+                System.out.println("-> Ditambahkan: " + jumlah + "x " + namaKopi + " (Rp " + subTotal + ")");
+            }
+
+            System.out.print("\nApakah ingin memesan menu lain? (y/t): ");
+            lanjut = input.next().charAt(0);
+
+        } while (lanjut == 'y' || lanjut == 'Y');
+
+        // Bagian Checkout & Pengiriman
+        input.nextLine(); // Membersihkan buffer enter
+        System.out.println("\n=========================================");
+        System.out.println("            DETAIL PENGIRIMAN            ");
+        System.out.println("=========================================");
+        System.out.print("Nama Pemesan   : ");
+        String namaPemesan = input.nextLine();
+        System.out.print("Alamat Lengkap : ");
+        String alamat = input.nextLine();
+
+        int ongkir = 10000;
+        int grandTotal = totalBayar + ongkir;
+
+        // Struk Pembayaran
+        System.out.println("\n=========================================");
+        System.out.println("             STRUK PEMBAYARAN            ");
+        System.out.println("=========================================");
+        System.out.println("Pemesan        : " + namaPemesan);
+        System.out.println("Alamat         : " + alamat);
+        System.out.println("Total Pesanan  : Rp " + totalBayar);
+        System.out.println("Ongkos Kirim   : Rp " + ongkir);
+        System.out.println("-----------------------------------------");
+        System.out.println("TOTAL BAYAR    : Rp " + grandTotal);
+        System.out.println("=========================================");
+        System.out.println("Terima kasih! Pesanan Anda segera diproses.");
+        
+        input.close();
+    }
+}
